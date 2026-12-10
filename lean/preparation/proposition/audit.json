@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The product is one for ℓ = 1. At n = 0 the positive power vanishes, and at 1 ≤ n < ℓ the product has a zero factor with index j = n.",
+      "clause": "alternative-parameter",
+      "conclusion": "These branches give the alternative parameter from (2.16) on all integers and provide the input for the iterated differences.",
+      "definitions": "The nonnegative branch takes the real power with exponent 1 − 1/p and multiplies it by the factors n − j for j from 1 through ℓ − 1. The negative branch is zero.",
+      "dependencies": "Mathlib real powers and Finset.Icc implement the formula and its inclusive product limits with integer-to-real coercion.",
+      "hypotheses": "The global hypothesis ℓ ≥ 1 makes the finite interval match the source bounds. The hypothesis p > 1 ensures the exponent 1 − 1/p is positive.",
+      "nonvacuity": "For n ≥ ℓ all product factors and the base of the real power are positive. The resulting parameter is positive in the entire weight domain.",
+      "quantifiers": "For each positive integer ℓ and real p greater than one, equation (2.16) defines the parameter sequence at every integer index.",
+      "scope_and_credit": "Štampach and Waclawek introduced this finite-product parameter in (2.16), p. 9. The Gamma-function parameter belongs to their distinct original-weight question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit zero case applies even when 1 < p < 2, where the absolute value power at a nonzero input has negative exponent.",
+      "clause": "differences-and-signed-power",
+      "conclusion": "Integer indexing preserves both shift directions. The signed power at zero has the value zero specified in (2.3).",
+      "definitions": "The gradient is the value at n less the value at n−1, and the divergence is the value at n+1 less the value at n. The signed power multiplies the input by its absolute value to the power a−1.",
+      "dependencies": "The divergence uses Mathlib fwdDiff with integer step one. The signed power uses the real absolute value and real exponentiation.",
+      "hypotheses": "The paper defines the general operators on complex sequences. All entries of this parameter and its differences are real, and p > 1 gives the positive exponent a = p−1.",
+      "nonvacuity": "The first weight evaluation can use earlier entries of the zero-extended parameter. Both difference operators are defined there.",
+      "quantifiers": "The difference operators take sequences defined on all integers. The signed power used in the weight has positive exponent and is applied to real inputs.",
+      "scope_and_credit": "The definitions come from (2.2)–(2.3), pp. 3–4. Restricting their evaluation to the real alternative parameter preserves the source expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = ℓ the finite product still has only positive factors, and the integer-indexed parameter supplies all entries of the difference stencil.",
+      "clause": "alternative-weight",
+      "conclusion": "This quotient equals the weight of (2.17) with numerator given by the negative nonlinear p-Laplacian in (2.3).",
+      "definitions": "The numerator applies the ℓ-fold backward gradient, the signed power p−1 pointwise and then the ℓ-fold forward divergence, followed by the factor (−1)^ℓ.",
+      "dependencies": "The target iterates the previously defined gradient and divergence by composition and uses the signed power and parameter definitions.",
+      "hypotheses": "The denominator is the parameter value to the power p−1. Each factor is positive for n ≥ ℓ ≥ 1, so the quotient is defined throughout the evaluation range.",
+      "nonvacuity": "There is an evaluation point n = ℓ for each allowable pair. The quotient is defined at this point and at every subsequent integer.",
+      "quantifiers": "For each fixed ℓ and p, the quotient is evaluated at every integer n ≥ ℓ. The intermediate index m is an integer for the iterated differences.",
+      "scope_and_credit": "Equation (2.17), p. 9, defines the weight named in item 5.6(iii). The definition gives the weight even at parameters where its optimality is unknown.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one is included and p = 1 is excluded by the source bounds. The nonnegativity condition includes the constant term.",
+      "clause": "parameters-and-coefficients",
+      "conclusion": "For each pair of parameters the same sequence supplies all the reciprocal-index evaluations. Every coefficient may be zero or positive.",
+      "definitions": "A function from the naturals to the reals represents the sequence starting at k = 0. The inequality 0 ≤ c k holds for each k.",
+      "dependencies": "Ordinary Lean universal and existential quantifiers preserve the order of choices implicit in the source request for one power series.",
+      "hypotheses": "The only global restrictions on the parameters are positive order and p greater than one, matching (2.1) and the opening of Conjecture 5.6.",
+      "nonvacuity": "The domain includes ℓ = 2 and p = 11/10, and each pair requires actual witnesses for nonnegativity, normalization and the pointwise sum.",
+      "quantifiers": "The target first chooses the positive integer ℓ and real p > 1 universally, then asks for one coefficient sequence before quantifying over n.",
+      "scope_and_credit": "Conjecture 5.6(iii) uses entirely nonnegative coefficients. Remark 2.14 requires a strictly positive tail for its separate Gamma-based weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The leading coefficient is the constant term in 1/n. At order one the rising factorial is its single factor 1 − 1/p.",
+      "clause": "leading-coefficient",
+      "conclusion": "Multiplying (2.15) by n to the power ℓp gives c₀ = ((1/q)_ℓ)^p and absorbs this positive factor into every higher coefficient.",
+      "definitions": "The product over Finset.range ℓ gives the rising factorial of 1 − 1/p because its indices range from zero through ℓ−1, followed by the real power p.",
+      "dependencies": "The Pochhammer symbol is defined after (1.8), and the normalization in (2.15) uses that symbol and the Hölder relation. The frozen README defines the rising factorial explicitly.",
+      "hypotheses": "The Hölder relation in §2.1 gives 1/q = 1 − 1/p. The argument of the rising factorial is positive for p greater than one.",
+      "nonvacuity": "The normalization also follows from the alternative weight. For α = 1 − 1/p, the leading backward-difference coefficient is (α)_ℓ by (5.1) and Lemma 3.2. Taking the signed power and the signed forward difference gives numerator coefficient ((α)_ℓ)^p by the expansion method of (3.21). The parameter is monic at leading order. Convergence with nonnegative coefficients at n = ℓ bounds the series tail at n by ℓ/n times its value at ℓ, which forces c₀ to equal the scaled weight limit.",
+      "quantifiers": "The constant coefficient depends only on ℓ and p and is used for the series at every allowed n.",
+      "scope_and_credit": "The leading coefficient follows the authors’ cross-reference to (2.15). The later TrureTuring exclusion permits a freely chosen nonnegative leading coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first allowed index n = ℓ is included. The series starts at k = 0, where n^0 = 1.",
+      "clause": "pointwise-convergence",
+      "conclusion": "HasSum expresses convergence to the asserted value at every n. The conclusion covers the exact reciprocal-power equality from item (iii) with the scaling of (2.15).",
+      "definitions": "The summand is c k divided by the natural power n^k. The asserted sum is the alternative weight multiplied by the real power of n with exponent ℓp.",
+      "dependencies": "Mathlib HasSum on the naturals gives the ordinary series convergence and value for the nonnegative real summands.",
+      "hypotheses": "The range n ≥ ℓ ≥ 1 ensures a nonzero series denominator. The coefficient sequence is held fixed throughout the pointwise quantifier.",
+      "nonvacuity": "For every admissible pair the sum must hold at n = ℓ and at every larger integer, including all evaluation points used by the fixed disproof.",
+      "quantifiers": "The already chosen sequence c must satisfy the conclusion at every natural n ≥ ℓ. Because ℓ is positive, these are exactly the integer indices in the source range.",
+      "scope_and_credit": "The affirmative target reproduces Štampach and Waclawek’s Conjecture 5.6(iii). The independently credited TrureTuring result supplies the refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cd423716a482bad9a3a6ed0bc607326971ac808b66a63cb7de4be5eee978e296",
+  "repository": "lean4human/L4H-20261210-062710-82F7-stampach-waclawek-2026-birman-weight-expansion",
+  "reviewer_operation": "site-review-0d0fHnZAMWk4JzrpWiLchxnoG0ISzhfxKJRfRA1KD2k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the parameters, the zero-extended alternative sequence, the directions of differences and signed power, the weight formula, the common sequence and coefficient sign, the leading normalization and pointwise convergence to the scaled weight. These are the full obligations of Conjecture 5.6(iii), with (2.2)–(2.3), (2.15) and (2.16)–(2.17). The proposed Lean statement is affirmative and the later TrureTuring refutation is credited separately.",
+  "source_digest": "9f08dbf4f62285ce21a823f72d5456f8811eae963ccc3e09630b479a23b6fcac",
+  "target_id": "proposition"
+}

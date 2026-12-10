@@ -24,6 +24,30 @@
           "value": "这条猜想询问，在所有整数 $n\\ge\\ell$ 对应的倒数点 $1/n$ 处，能否用同一组非负系数表示缩放后的替代权重。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one gives an empty product. The signed power at zero is zero. The point n = ℓ is included and the denominator is positive there and throughout the evaluation range.",
+        "correspondence": {
+          "conclusion": "For each pair of parameters one common sequence of nonnegative real coefficients has the leading term from (2.15) and sums to the scaled weight at each allowed n.",
+          "correspondence": "The Lean definitions reproduce the quotient from (2.17), and HasSum preserves both pointwise convergence and equality. The base 1/q of the rising factorial in (2.15) is 1 − 1/p.",
+          "definitions": "Equations (2.2)–(2.3) fix the difference directions and signed power. Equations (2.16)–(2.17) give the zero-extended parameter and the weight quotient.",
+          "hypotheses": "The order is a positive integer and p is real and greater than one. The series evaluation index n is at least ℓ.",
+          "reviewer": "site-review-0d0fHnZAMWk4JzrpWiLchxnoG0ISzhfxKJRfRA1KD2k",
+          "scope": "The target covers all of Conjecture 5.6(iii). The distinct optimality and pointwise comparison items and the Gamma-based expansion have their own source coordinates.",
+          "source_statement": "Conjecture 5.6(iii), p. 28, asks for an expansion in negative powers of n with entirely nonnegative coefficients for all n ≥ ℓ, at every positive integer ℓ and real p > 1."
+        },
+        "dependencies": "The target uses Mathlib real powers, finite products, differences and HasSum. The pinned TrureTuring declaration is a dependency of the separate disproof file.",
+        "domains": "The parameter and differences use integer indices and real values. The coefficient indices are natural, and the allowed natural evaluation indices represent the entire positive integer tail.",
+        "evidence": {
+          "audit_sha256": "74348795a2c1746b2a48b707bf72af04c52eb78d73f49e1972e3fe991b1584d1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cd423716a482bad9a3a6ed0bc607326971ac808b66a63cb7de4be5eee978e296"
+        },
+        "nonvacuity": "The assumptions include order two and p = 11/10. At every allowed pair the statement requires actual pointwise convergence and equality beginning at n = ℓ.",
+        "preparer": "site-publication-07fc516132d8086a8f9a160b642c77dc4d662d1b",
+        "reviewer": "site-review-0d0fHnZAMWk4JzrpWiLchxnoG0ISzhfxKJRfRA1KD2k",
+        "source_sha256": "9f08dbf4f62285ce21a823f72d5456f8811eae963ccc3e09630b479a23b6fcac",
+        "target_digest": "6c154dac365d5c967908637523a52addd3c0e6526c559d693abf2f5bdf93f7a9"
+      },
       "source": {
         "authors": [
           "František Štampach",
@@ -35,7 +59,7 @@
         "revision": "07fc516132d8086a8f9a160b642c77dc4d662d1b",
         "sha256": "9f08dbf4f62285ce21a823f72d5456f8811eae963ccc3e09630b479a23b6fcac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6c154dac365d5c967908637523a52addd3c0e6526c559d693abf2f5bdf93f7a9"
     }
   }
