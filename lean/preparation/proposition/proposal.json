@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $\\ell$ and a real number $p>1$, define the sequence $\\widetilde{g}$ on the integers by\n$$\n\\widetilde{g}_n=\n\\begin{cases}\nn^{1-1/p}\\displaystyle\\prod_{j=1}^{\\ell-1}(n-j), & n\\ge 0,\\\\\n0, & n<0.\n\\end{cases}\n$$",
+      "id": "alternative-parameter",
+      "lean_fragment": "noncomputable def birmanExpansionParameter (ℓ : ℕ) (p : ℝ) (n : ℤ) : ℝ :=\n  if 0 ≤ n then (n : ℝ) ^ (1 - 1 / p) *\n    ∏ j ∈ Finset.Icc 1 (ℓ - 1), ((n : ℝ) - j) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a sequence $u$, let $(\\nabla u)_n=u_n-u_{n-1}$ and $(\\operatorname{div}u)_n=u_{n+1}-u_n$. These operators are iterated by composition. For real $v$ and $a>0$, let $v^{\\langle a\\rangle}=v|v|^{a-1}$ when $v\\ne0$ and $0^{\\langle a\\rangle}=0$.",
+      "id": "differences-and-signed-power",
+      "lean_fragment": "noncomputable def birmanExpansionGradient (u : ℤ → ℝ) (n : ℤ) : ℝ := u n - u (n - 1)\n\nnoncomputable def birmanExpansionDivergence (u : ℤ → ℝ) (n : ℤ) : ℝ := fwdDiff (1 : ℤ) u n\n\nnoncomputable def birmanExpansionSignedPower (a ν : ℝ) : ℝ :=\n  if ν = 0 then 0 else ν * |ν| ^ (a - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $n\\ge\\ell$ put\n$$\n\\widetilde{\\rho}^{(\\ell,p)}_n=\n\\frac{(-1)^\\ell\\bigl[\\operatorname{div}^{\\ell}\n(m\\mapsto ((\\nabla^{\\ell}\\widetilde{g})_m)^{\\langle p-1\\rangle})\\bigr]_n}\n{(\\widetilde{g}_n)^{p-1}}.\n$$",
+      "id": "alternative-weight",
+      "lean_fragment": "noncomputable def birmanExpansionWeight (ℓ : ℕ) (p : ℝ) (n : ℤ) : ℝ :=\n  ((-1 : ℝ) ^ ℓ * (birmanExpansionDivergence^[ℓ] (fun m => birmanExpansionSignedPower (p - 1)\n    ((birmanExpansionGradient^[ℓ] (birmanExpansionParameter ℓ p)) m))) n) /\n    (birmanExpansionParameter ℓ p n) ^ (p - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every such $\\ell$ and $p$ there is a single sequence of real coefficients $(c_k)_{k\\ge 0}$ with $c_k\\ge0$ for all $k$",
+      "id": "parameters-and-coefficients",
+      "lean_fragment": "  ∀ ℓ : ℕ, ℓ ≥ 1 → ∀ p : ℝ, p > 1 →\n    ∃ c : ℕ → ℝ, (∀ k, 0 ≤ c k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $c_k\\ge0$ for all $k$ and $c_0=((1-1/p)_\\ell)^p$",
+      "id": "leading-coefficient",
+      "lean_fragment": "c 0 = (∏ j ∈ Finset.range ℓ, (1 - 1 / p + (j : ℝ))) ^ p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that the series on the right converges and the following equality holds.\n$$\nn^{\\ell p}\\widetilde{\\rho}^{(\\ell,p)}_n=\\sum_{k=0}^{\\infty}\\frac{c_k}{n^k}\n\\qquad\\text{for every }n\\ge\\ell.\n$$",
+      "id": "pointwise-convergence",
+      "lean_fragment": "∀ n : ℕ, ℓ ≤ n →\n        HasSum (fun k => c k / (n : ℝ) ^ k)\n          ((n : ℝ) ^ ((ℓ : ℝ) * p) * birmanExpansionWeight ℓ p n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-07fc516132d8086a8f9a160b642c77dc4d662d1b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target makes the zero extension, iterated differences, signed power, fixed leading coefficient and pointwise series convergence explicit.",
+      "credit": "František Štampach and Jakub Waclawek posed Conjecture 5.6(iii) in arXiv:2605.25238v1. TrureTuring later formalized a refutation at order two and p = 11/10.",
+      "motivation": "A convergent expansion with nonnegative coefficients would describe the scaled alternative Birman weight at every reciprocal integer in its range using one sequence per order and exponent.",
+      "statement": "For a positive integer $\\ell$ and a real number $p>1$, define the sequence $\\widetilde{g}$ on the integers by\n$$\n\\widetilde{g}_n=\n\\begin{cases}\nn^{1-1/p}\\displaystyle\\prod_{j=1}^{\\ell-1}(n-j), & n\\ge 0,\\\\\n0, & n<0.\n\\end{cases}\n$$\n\nFor a sequence $u$, let $(\\nabla u)_n=u_n-u_{n-1}$ and $(\\operatorname{div}u)_n=u_{n+1}-u_n$. These operators are iterated by composition. For real $v$ and $a>0$, let $v^{\\langle a\\rangle}=v|v|^{a-1}$ when $v\\ne0$ and $0^{\\langle a\\rangle}=0$. For integers $n\\ge\\ell$ put\n$$\n\\widetilde{\\rho}^{(\\ell,p)}_n=\n\\frac{(-1)^\\ell\\bigl[\\operatorname{div}^{\\ell}\n(m\\mapsto ((\\nabla^{\\ell}\\widetilde{g})_m)^{\\langle p-1\\rangle})\\bigr]_n}\n{(\\widetilde{g}_n)^{p-1}}.\n$$\n\nThe conjecture asserts that for every such $\\ell$ and $p$ there is a single sequence of real coefficients $(c_k)_{k\\ge 0}$ with $c_k\\ge0$ for all $k$ and $c_0=((1-1/p)_\\ell)^p$ such that the series on the right converges and the following equality holds.\n$$\nn^{\\ell p}\\widetilde{\\rho}^{(\\ell,p)}_n=\\sum_{k=0}^{\\infty}\\frac{c_k}{n^k}\n\\qquad\\text{for every }n\\ge\\ell.\n$$\n\nHere $(a)_\\ell=\\prod_{j=0}^{\\ell-1}(a+j)$ is the rising factorial.",
+      "title": "Štampach–Waclawek Conjecture 5.6(iii) on the alternative Birman weight"
+    },
+    "zh": {
+      "contribution": "Lean 题面明确给出参数的零延拓、迭代差分和带符号幂，并固定首项，要求级数在每个指定指标处收敛到该值。",
+      "credit": "František Štampach 与 Jakub Waclawek 在 arXiv:2605.25238v1 提出猜想 5.6(iii)。TrureTuring 随后在阶数为 2、p = 11/10 时给出形式化否证。",
+      "motivation": "猜想询问对每组阶数与指数，能否用同一个非负系数序列在所有指定倒数点表示缩放后的替代 Birman 权重。",
+      "statement": "对正整数 $\\ell$ 和实数 $p>1$，整数指标序列 $\\widetilde{g}$ 由下式定义。\n$$\n\\widetilde{g}_n=\n\\begin{cases}\nn^{1-1/p}\\displaystyle\\prod_{j=1}^{\\ell-1}(n-j), & n\\ge 0,\\\\\n0, & n<0.\n\\end{cases}\n$$\n\n对序列 $u$，令 $(\\nabla u)_n=u_n-u_{n-1}$，$(\\operatorname{div}u)_n=u_{n+1}-u_n$。算子的幂表示反复复合。对实数 $v$ 和 $a>0$，当 $v\\ne0$ 时令 $v^{\\langle a\\rangle}=v|v|^{a-1}$，并令 $0^{\\langle a\\rangle}=0$。对整数 $n\\ge\\ell$，定义\n$$\n\\widetilde{\\rho}^{(\\ell,p)}_n=\n\\frac{(-1)^\\ell\\bigl[\\operatorname{div}^{\\ell}\n(m\\mapsto ((\\nabla^{\\ell}\\widetilde{g})_m)^{\\langle p-1\\rangle})\\bigr]_n}\n{(\\widetilde{g}_n)^{p-1}}.\n$$\n\n猜想断言，对每组这样的 $\\ell$ 和 $p$，存在同一个实系数序列 $(c_k)_{k\\ge0}$，满足所有 $c_k\\ge0$ 且 $c_0=((1-1/p)_\\ell)^p$，使得对每个整数 $n\\ge\\ell$，下式右侧的级数收敛且等式成立。\n$$\nn^{\\ell p}\\widetilde{\\rho}^{(\\ell,p)}_n=\\sum_{k=0}^{\\infty}\\frac{c_k}{n^k}\n\\qquad(n\\ge\\ell).\n$$\n\n其中 $(a)_\\ell=\\prod_{j=0}^{\\ell-1}(a+j)$ 为升阶乘。",
+      "title": "Štampach–Waclawek 的替代 Birman 权重展开猜想 5.6(iii)"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062710-82F7-stampach-waclawek-2026-birman-weight-expansion",
+  "review_scope": {
+    "boundary_cases": "Order one gives an empty product. The signed power at zero is zero. The point n = ℓ is included and the denominator is positive there and throughout the evaluation range.",
+    "correspondence": {
+      "conclusion": "For each pair of parameters one common sequence of nonnegative real coefficients has the leading term from (2.15) and sums to the scaled weight at each allowed n.",
+      "correspondence": "The Lean definitions reproduce the quotient from (2.17), and HasSum preserves both pointwise convergence and equality. The base 1/q of the rising factorial in (2.15) is 1 − 1/p.",
+      "definitions": "Equations (2.2)–(2.3) fix the difference directions and signed power. Equations (2.16)–(2.17) give the zero-extended parameter and the weight quotient.",
+      "hypotheses": "The order is a positive integer and p is real and greater than one. The series evaluation index n is at least ℓ.",
+      "reviewer": "site-review-0d0fHnZAMWk4JzrpWiLchxnoG0ISzhfxKJRfRA1KD2k",
+      "scope": "The target covers all of Conjecture 5.6(iii). The distinct optimality and pointwise comparison items and the Gamma-based expansion have their own source coordinates.",
+      "source_statement": "Conjecture 5.6(iii), p. 28, asks for an expansion in negative powers of n with entirely nonnegative coefficients for all n ≥ ℓ, at every positive integer ℓ and real p > 1."
+    },
+    "dependencies": "The target uses Mathlib real powers, finite products, differences and HasSum. The pinned TrureTuring declaration is a dependency of the separate disproof file.",
+    "domains": "The parameter and differences use integer indices and real values. The coefficient indices are natural, and the allowed natural evaluation indices represent the entire positive integer tail.",
+    "nonvacuity": "The assumptions include order two and p = 11/10. At every allowed pair the statement requires actual pointwise convergence and equality beginning at n = ℓ.",
+    "preparer": "site-publication-07fc516132d8086a8f9a160b642c77dc4d662d1b",
+    "reviewer": "site-review-0d0fHnZAMWk4JzrpWiLchxnoG0ISzhfxKJRfRA1KD2k",
+    "source_sha256": "9f08dbf4f62285ce21a823f72d5456f8811eae963ccc3e09630b479a23b6fcac",
+    "target_digest": "6c154dac365d5c967908637523a52addd3c0e6526c559d693abf2f5bdf93f7a9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "František Štampach",
+      "Jakub Waclawek"
+    ],
+    "locator": "Conjecture 5.6(iii), printed and PDF p. 28. The alternative weight is defined by (2.16)–(2.17), p. 9. The series normalization is in (2.15), p. 8.",
+    "path": "README.md",
+    "prior_credit": "Štampach and Waclawek posed Conjecture 5.6(iii). TrureTuring refutes it at order 2 and p = 11/10 by excluding every convergent reciprocal-power expansion with nonnegative coefficients, even with a freely chosen leading coefficient.",
+    "revision": "07fc516132d8086a8f9a160b642c77dc4d662d1b",
+    "sha256": "9f08dbf4f62285ce21a823f72d5456f8811eae963ccc3e09630b479a23b6fcac"
+  },
+  "source_digest": "9f08dbf4f62285ce21a823f72d5456f8811eae963ccc3e09630b479a23b6fcac",
+  "sources": {
+    "README.md": {
+      "sha256": "9f08dbf4f62285ce21a823f72d5456f8811eae963ccc3e09630b479a23b6fcac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def birmanExpansionParameter (ℓ : ℕ) (p : ℝ) (n : ℤ) : ℝ :=\n  if 0 ≤ n then (n : ℝ) ^ (1 - 1 / p) *\n    ∏ j ∈ Finset.Icc 1 (ℓ - 1), ((n : ℝ) - j) else 0\n\nnoncomputable def birmanExpansionGradient (u : ℤ → ℝ) (n : ℤ) : ℝ := u n - u (n - 1)\n\nnoncomputable def birmanExpansionDivergence (u : ℤ → ℝ) (n : ℤ) : ℝ := fwdDiff (1 : ℤ) u n\n\nnoncomputable def birmanExpansionSignedPower (a ν : ℝ) : ℝ :=\n  if ν = 0 then 0 else ν * |ν| ^ (a - 1)\n\nnoncomputable def birmanExpansionWeight (ℓ : ℕ) (p : ℝ) (n : ℤ) : ℝ :=\n  ((-1 : ℝ) ^ ℓ * (birmanExpansionDivergence^[ℓ] (fun m => birmanExpansionSignedPower (p - 1)\n    ((birmanExpansionGradient^[ℓ] (birmanExpansionParameter ℓ p)) m))) n) /\n    (birmanExpansionParameter ℓ p n) ^ (p - 1)\n\n/-- Štampach–Waclawek Conjecture 5.6(iii) with the normalization of (2.15). -/\ndef wishpool_target_prop : Prop :=\n  ∀ ℓ : ℕ, ℓ ≥ 1 → ∀ p : ℝ, p > 1 →\n    ∃ c : ℕ → ℝ, (∀ k, 0 ≤ c k) ∧\n      c 0 = (∏ j ∈ Finset.range ℓ, (1 - 1 / p + (j : ℝ))) ^ p ∧\n      ∀ n : ℕ, ℓ ≤ n →\n        HasSum (fun k => c k / (n : ℝ) ^ k)\n          ((n : ℝ) ^ ((ℓ : ℝ) * p) * birmanExpansionWeight ℓ p n)\n",
+    "state": "preparing",
+    "target_digest": "6c154dac365d5c967908637523a52addd3c0e6526c559d693abf2f5bdf93f7a9"
+  },
+  "target_id": "proposition"
+}
