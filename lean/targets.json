@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062710-82F7-stampach-waclawek-2026-birman-weight-expansion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $\\ell$ and a real number $p>1$, define the sequence $\\widetilde{g}$ on the integers by\n$$\n\\widetilde{g}_n=\n\\begin{cases}\nn^{1-1/p}\\displaystyle\\prod_{j=1}^{\\ell-1}(n-j), & n\\ge 0,\\\\\n0, & n<0.\n\\end{cases}\n$$\n\nFor a sequence $u$, let $(\\nabla u)_n=u_n-u_{n-1}$ and $(\\operatorname{div}u)_n=u_{n+1}-u_n$. These operators are iterated by composition. For real $v$ and $a>0$, let $v^{\\langle a\\rangle}=v|v|^{a-1}$ when $v\\ne0$ and $0^{\\langle a\\rangle}=0$. For integers $n\\ge\\ell$ put\n$$\n\\widetilde{\\rho}^{(\\ell,p)}_n=\n\\frac{(-1)^\\ell\\bigl[\\operatorname{div}^{\\ell}\n(m\\mapsto ((\\nabla^{\\ell}\\widetilde{g})_m)^{\\langle p-1\\rangle})\\bigr]_n}\n{(\\widetilde{g}_n)^{p-1}}.\n$$\n\nThe conjecture asserts that for every such $\\ell$ and $p$ there is a single sequence of real coefficients $(c_k)_{k\\ge 0}$ with $c_k\\ge0$ for all $k$ and $c_0=((1-1/p)_\\ell)^p$ such that the series on the right converges and the following equality holds.\n$$\nn^{\\ell p}\\widetilde{\\rho}^{(\\ell,p)}_n=\\sum_{k=0}^{\\infty}\\frac{c_k}{n^k}\n\\qquad\\text{for every }n\\ge\\ell.\n$$\n\nHere $(a)_\\ell=\\prod_{j=0}^{\\ell-1}(a+j)$ is the rising factorial.",
+          "title": "Štampach–Waclawek Conjecture 5.6(iii) on the alternative Birman weight",
+          "value": "The conjecture asks whether one sequence of nonnegative coefficients describes the scaled alternative weight at every reciprocal integer $1/n$ with $n\\ge\\ell$."
+        },
+        "zh": {
+          "statement": "对正整数 $\\ell$ 和实数 $p>1$，整数指标序列 $\\widetilde{g}$ 由下式定义。\n$$\n\\widetilde{g}_n=\n\\begin{cases}\nn^{1-1/p}\\displaystyle\\prod_{j=1}^{\\ell-1}(n-j), & n\\ge 0,\\\\\n0, & n<0.\n\\end{cases}\n$$\n\n对序列 $u$，令 $(\\nabla u)_n=u_n-u_{n-1}$，$(\\operatorname{div}u)_n=u_{n+1}-u_n$。算子的幂表示反复复合。对实数 $v$ 和 $a>0$，当 $v\\ne0$ 时令 $v^{\\langle a\\rangle}=v|v|^{a-1}$，并令 $0^{\\langle a\\rangle}=0$。对整数 $n\\ge\\ell$，定义\n$$\n\\widetilde{\\rho}^{(\\ell,p)}_n=\n\\frac{(-1)^\\ell\\bigl[\\operatorname{div}^{\\ell}\n(m\\mapsto ((\\nabla^{\\ell}\\widetilde{g})_m)^{\\langle p-1\\rangle})\\bigr]_n}\n{(\\widetilde{g}_n)^{p-1}}.\n$$\n\n猜想断言，对每组这样的 $\\ell$ 和 $p$，存在同一个实系数序列 $(c_k)_{k\\ge0}$，满足所有 $c_k\\ge0$ 且 $c_0=((1-1/p)_\\ell)^p$，使得对每个整数 $n\\ge\\ell$，下式右侧的级数收敛且等式成立。\n$$\nn^{\\ell p}\\widetilde{\\rho}^{(\\ell,p)}_n=\\sum_{k=0}^{\\infty}\\frac{c_k}{n^k}\n\\qquad(n\\ge\\ell).\n$$\n\n其中 $(a)_\\ell=\\prod_{j=0}^{\\ell-1}(a+j)$ 为升阶乘。",
+          "title": "Štampach–Waclawek 的替代 Birman 权重展开猜想 5.6(iii)",
+          "value": "这条猜想询问，在所有整数 $n\\ge\\ell$ 对应的倒数点 $1/n$ 处，能否用同一组非负系数表示缩放后的替代权重。"
+        }
+      },
+      "source": {
+        "authors": [
+          "František Štampach",
+          "Jakub Waclawek"
+        ],
+        "locator": "Conjecture 5.6(iii), printed and PDF p. 28. The alternative weight is defined by (2.16)–(2.17), p. 9. The series normalization is in (2.15), p. 8.",
+        "path": "README.md",
+        "prior_credit": "Štampach and Waclawek posed Conjecture 5.6(iii). TrureTuring refutes it at order 2 and p = 11/10 by excluding every convergent reciprocal-power expansion with nonnegative coefficients, even with a freely chosen leading coefficient.",
+        "revision": "07fc516132d8086a8f9a160b642c77dc4d662d1b",
+        "sha256": "9f08dbf4f62285ce21a823f72d5456f8811eae963ccc3e09630b479a23b6fcac"
+      },
+      "state": "preparing",
+      "target_digest": "6c154dac365d5c967908637523a52addd3c0e6526c559d693abf2f5bdf93f7a9"
+    }
+  }
 }
